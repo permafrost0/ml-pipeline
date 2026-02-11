@@ -1,221 +1,221 @@
-# Truck Delay Prediction - ML Pipeline
+# トラック配送遅延予測 - ML パイプライン
 
-End-to-end machine learning pipeline for predicting truck delivery delays in the logistics industry.
+物流業界におけるトラック配送遅延を予測するエンドツーエンドの機械学習パイプラインです。
 
-## 🚀 Project Overview
+## プロジェクト概要
 
-This project implements a complete ML pipeline consisting of:
+このプロジェクトは以下の3フェーズで構成される完全な ML パイプラインを実装しています：
 
-1. **ETL Phase**: Extract data from MySQL/PostgreSQL, transform features, and save locally
-2. **Training Phase**: Train multiple models (Logistic Regression, Random Forest, XGBoost) with local experiment tracking
-3. **Deployment Phase**: Streamlit web application for real-time predictions
+1. **ETL フェーズ**: MySQL/PostgreSQL からデータを抽出し、特徴量を変換してローカルに保存
+2. **学習フェーズ**: 複数のモデル（ロジスティック回帰・ランダムフォレスト・XGBoost）を学習し、実験結果をローカルで管理
+3. **デプロイフェーズ**: リアルタイム予測用の Streamlit Web アプリケーション
 
-**Live Demo**: [https://ml-pipeline-cqfgrtvduftttgkdkagfr6.streamlit.app/](https://ml-pipeline-cqfgrtvduftttgkdkagfr6.streamlit.app/)
+**ライブデモ**: [https://ml-pipeline-cqfgrtvduftttgkdkagfr6.streamlit.app/](https://ml-pipeline-cqfgrtvduftttgkdkagfr6.streamlit.app/)
 
-## 📁 Project Structure
+## プロジェクト構成
 
 ```
 ML-Pipeline/
-├── config/                 # Configuration files
-│   ├── database_config.py  # Database connections
-│   └── model_config.py     # Model parameters & features
-├── data/                   # Data storage
-│   ├── raw/               # Raw extracted data
-│   └── processed/         # Processed data
-├── pipeline/              # ETL pipeline
-│   ├── extract.py        # Data extraction
-│   ├── transform.py      # Feature engineering
-│   ├── load.py           # Data loading
-│   └── etl.py            # Pipeline orchestration
-├── models/               # ML models
-│   ├── preprocessor.py   # Preprocessing class
-│   ├── train.py          # Model training
-│   └── predict.py        # Prediction functions
-├── artifacts/            # Saved models & preprocessors
-├── app/                  # Streamlit application
+├── config/                 # 設定ファイル
+│   ├── database_config.py  # データベース接続設定
+│   └── model_config.py     # モデルパラメータ・特徴量定義
+├── data/                   # データ保存先
+│   ├── raw/               # 抽出済み生データ
+│   └── processed/         # 加工済みデータ
+├── pipeline/              # ETL パイプライン
+│   ├── extract.py        # データ抽出
+│   ├── transform.py      # 特徴量エンジニアリング
+│   ├── load.py           # データ保存
+│   └── etl.py            # パイプライン統括
+├── models/               # ML モデル
+│   ├── preprocessor.py   # 前処理クラス
+│   ├── train.py          # モデル学習
+│   └── predict.py        # 予測関数
+├── artifacts/            # 保存済みモデル・前処理器
+├── app/                  # Streamlit アプリケーション
 │   └── streamlit_app.py
-├── scripts/              # Execution scripts
+├── scripts/              # 実行スクリプト
 │   ├── run_etl.py
 │   ├── run_training.py
 │   └── run_prediction.py
-├── utils/                # Utilities
+├── utils/                # ユーティリティ
 │   ├── logger.py
 │   └── helpers.py
-└── notebooks/            # Jupyter notebooks (reference)
+└── notebooks/            # Jupyter ノートブック（参考）
 ```
 
-## 🛠️ Setup
+## セットアップ
 
-### Prerequisites
+### 前提条件
 
 - Python 3.8+
-- PostgreSQL (for routes data)
-- MySQL (for truck/traffic/driver data)
+- PostgreSQL（ルートデータ用）
+- MySQL（トラック・交通・ドライバーデータ用）
 
-### Installation
+### インストール手順
 
-1. **Clone the repository**
+1. **リポジトリのクローン**
    ```bash
    git clone <repository-url>
    cd ML-Pipeline
    ```
 
-2. **Create virtual environment**
+2. **仮想環境の作成**
    ```bash
    python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   source venv/bin/activate  # Windows の場合: venv\Scripts\activate
    ```
 
-3. **Install dependencies**
+3. **依存パッケージのインストール**
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Configure environment variables**
+4. **環境変数の設定**
    ```bash
    cp .env.example .env
-   # Edit .env with your database credentials
+   # .env にデータベース認証情報を記入
    ```
 
-## 📊 Usage
+## 使い方
 
-### 1. Run ETL Pipeline
+### 1. ETL パイプラインの実行
 
-Extract data from databases, transform features, and save locally:
+データベースからデータを抽出し、特徴量を変換してローカルに保存します：
 
 ```bash
-# Full ETL pipeline (extract, transform, load to local storage)
+# ETL パイプライン全体を実行（抽出・変換・ローカル保存）
 python scripts/run_etl.py
 
-# Save raw data as well
+# 生データも保存する場合
 python scripts/run_etl.py --save-raw
 
-# Custom output path and format
+# 出力パスとフォーマットを指定する場合
 python scripts/run_etl.py --output data/processed/final.parquet --format parquet
 ```
 
-### 2. Train Models
+### 2. モデルの学習
 
-Train machine learning models with local experiment tracking:
+ローカルで実験管理しながら機械学習モデルを学習します：
 
 ```bash
-# Train Random Forest with default parameters
+# ランダムフォレストをデフォルトパラメータで学習
 python scripts/run_training.py --model random_forest
 
-# Train Random Forest with hyperparameter sweep
+# ランダムフォレストのハイパーパラメータ探索
 python scripts/run_training.py --model random_forest --sweep
 
-# Train Logistic Regression
+# ロジスティック回帰を学習
 python scripts/run_training.py --model logistic
 
-# Train XGBoost
+# XGBoost を学習
 python scripts/run_training.py --model xgboost
 
-# Train all models
+# 全モデルを学習
 python scripts/run_training.py --model all
 
-# Load data from custom file
+# カスタムデータファイルを使用する場合
 python scripts/run_training.py --model random_forest --data data/my_data.csv
 ```
 
-Training results are saved as JSON files in `artifacts/experiments/`.
+学習結果は `artifacts/experiments/` に JSON ファイルとして保存されます。
 
-### 3. Make Predictions
+### 3. 予測の実行
 
-Make predictions on new data:
+新しいデータに対して予測を行います：
 
 ```bash
-# Make predictions on new data
+# 新しいデータに対して予測
 python scripts/run_prediction.py --input data/new_data.csv --output predictions.csv
 
-# Use custom threshold
+# 閾値をカスタマイズ
 python scripts/run_prediction.py --input data/new_data.csv --threshold 0.6
 
-# Use specific model artifacts
+# モデルアーティファクトのディレクトリを指定
 python scripts/run_prediction.py --input data/new_data.csv --artifacts-dir models/v2
 ```
 
-### 4. Launch Streamlit App
+### 4. Streamlit アプリの起動
 
-Start the web application:
+Web アプリケーションを起動します：
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
-Access the app at: http://localhost:8501
+ブラウザで http://localhost:8501 にアクセスしてください。
 
-## 🎯 Features
+## 特徴量
 
-### Input Features (33 total)
+### 入力特徴量（合計 33 個）
 
-**Numerical Features (27)**:
-- Route weather: temp, wind, precip, humidity, visibility, pressure
-- Origin weather: temp, wind, precip, humidity, visibility, pressure
-- Destination weather: temp, wind, precip, humidity, visibility, pressure
-- Traffic: average vehicles, accident flag
-- Truck: age, load capacity, mileage
-- Driver: age, experience, ratings, average speed
+**数値特徴量（27 個）**：
+- ルート天候：気温・風速・降水量・湿度・視界・気圧
+- 出発地天候：気温・風速・降水量・湿度・視界・気圧
+- 目的地天候：気温・風速・降水量・湿度・視界・気圧
+- 交通：平均車両数・事故フラグ
+- トラック：車齢・積載容量・燃費
+- ドライバー：年齢・経験年数・評価・平均速度
 
-**Categorical Features (6)**:
-- Route weather description (43 categories)
-- Origin weather description (14 categories)
-- Destination weather description (16 categories)
-- Fuel type (diesel, gas)
-- Driver gender (male, female, unknown)
-- Driving style (proactive, conservative, unknown)
+**カテゴリ特徴量（6 個）**：
+- ルート天候の説明（43 カテゴリ）
+- 出発地天候の説明（14 カテゴリ）
+- 目的地天候の説明（16 カテゴリ）
+- 燃料タイプ（ディーゼル・ガソリン）
+- ドライバーの性別（男性・女性・不明）
+- 運転スタイル（積極的・保守的・不明）
 
-### Model Performance
+### モデル性能
 
-**Best Model**: Random Forest Classifier
-- Test Accuracy: 75%
-- Test F1-Score: 0.74 (macro avg)
-- ROC AUC: ~0.75
+**最優秀モデル**: ランダムフォレスト分類器
+- テスト精度：75%
+- テスト F1 スコア：0.74（マクロ平均）
+- ROC AUC：約 0.75
 
-## 🔧 Development
+## 開発
 
-### Running Tests
+### テストの実行
 
 ```bash
 python -m pytest tests/
 ```
 
-### Code Structure
+### コード構成
 
-- **Config Layer**: All configuration in `config/`
-- **Pipeline Layer**: ETL operations in `pipeline/`
-- **Model Layer**: ML operations in `models/`
-- **Application Layer**: Web app in `app/`
-- **Execution Layer**: Scripts in `scripts/`
+- **Config 層**: すべての設定を `config/` で一元管理
+- **Pipeline 層**: ETL 処理を `pipeline/` で実装
+- **Model 層**: ML 処理を `models/` で実装
+- **Application 層**: Web アプリを `app/` で実装
+- **Execution 層**: 実行スクリプトを `scripts/` で管理
 
-### Adding New Models
+### 新しいモデルの追加手順
 
-1. Add model training function to `models/train.py`
-2. Update `config/model_config.py` with hyperparameters
-3. Add model option to `scripts/run_training.py`
+1. `models/train.py` にモデル学習関数を追加
+2. `config/model_config.py` にハイパーパラメータを追加
+3. `scripts/run_training.py` にモデルオプションを追加
 
-## 📝 Data Sources
+## データソース
 
-- **PostgreSQL**: Routes details and route weather
-- **MySQL**: Truck details, traffic details, driver details, city weather, schedule data
+- **PostgreSQL**: ルート詳細・ルート天候データ
+- **MySQL**: トラック詳細・交通詳細・ドライバー詳細・都市天候・スケジュールデータ
 
-## 🤝 Contributing
+## コントリビューション
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+1. リポジトリをフォーク
+2. フィーチャーブランチを作成
+3. 変更を加える
+4. プルリクエストを送信
 
-## 📄 License
+## ライセンス
 
-This project is for educational purposes.
+本プロジェクトは教育目的で作成されています。
 
-## 🙏 Acknowledgments
+## 謝辞
 
-- Streamlit for the web framework
-- scikit-learn for machine learning algorithms
-- XGBoost for gradient boosting implementation
+- Web フレームワークとして [Streamlit](https://streamlit.io/) を使用
+- 機械学習アルゴリズムとして [scikit-learn](https://scikit-learn.org/) を使用
+- 勾配ブースティングの実装として [XGBoost](https://xgboost.readthedocs.io/) を使用
 
 ---
 
-**For more details**, see the [CLAUDE.md](../CLAUDE.md) file for technical architecture documentation.
+**詳細なアーキテクチャについては** [CLAUDE.md](../CLAUDE.md) を参照してください。
