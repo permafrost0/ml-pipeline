@@ -1,0 +1,22 @@
+# Core ML and Data Processing
+numpy
+pandas
+scikit-learn
+xgboost
+
+# Database Connectivity
+psycopg2-binary  # PostgreSQL
+pymysql          # MySQL
+
+# Visualization and Plotting
+matplotlib
+seaborn
+
+# Web Application
+streamlit
+
+# Environment Management
+python-dotenv
+
+# Utilities
+pathlib  # Built-in Python 3.4+, included for reference
